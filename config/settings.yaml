@@ -1,0 +1,50 @@
+system:
+  app_name: "FootGuard AI – Intelligent Footpath Vehicle Violation Detection System"
+  version: "1.0.0"
+  debug: true
+
+detection:
+  confidence_threshold: 0.50
+  iou_footpath_threshold: 0.15
+  cooldown_seconds: 45
+  model_name: "yolov11n.pt"
+
+vehicles_to_detect:
+  - Motorcycle
+  - Scooter
+  - Car
+  - Bus
+  - Truck
+  - Auto Rickshaw
+  - Bicycle
+
+ocr:
+  languages: ["en"]
+  gpu: false
+  min_confidence: 0.4
+
+cameras:
+  - id: "CAM-01"
+    name: "MG Road Junction"
+    location: "MG Road North Footpath"
+    fps: 30
+    status: "active"
+    footpath_polygon: [[50, 200], [600, 200], [620, 340], [30, 340]]
+  - id: "CAM-02"
+    name: "City Center Boulevard"
+    location: "City Center West Corridor"
+    fps: 30
+    status: "active"
+    footpath_polygon: [[40, 180], [580, 180], [600, 320], [20, 320]]
+  - id: "CAM-03"
+    name: "Park Street Crossing"
+    location: "Park Street East Sidewalk"
+    fps: 30
+    status: "active"
+    footpath_polygon: [[80, 220], [610, 220], [630, 350], [60, 350]]
+  - id: "CAM-04"
+    name: "Market Road Express"
+    location: "Market Road South Passage"
+    fps: 30
+    status: "active"
+    footpath_polygon: [[60, 190], [590, 190], [610, 330], [40, 330]]
